@@ -1,0 +1,42 @@
+# Qt-specific files
+*.pro.user
+*.pro.user.*
+.qmake.stash
+.qtc_clangd/
+.qtcreator/
+
+# C++ compiled files
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+
+# Qt MOC files
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+
+# Build artifacts
+Makefile
+ModernPropertyApp
+new_simple_app
+new_test_app
+simple_app
+test_app
+test_mysql
+
+# Backup files
+*.save
+*.save.*
+*.backup
+*.moc
+
+# Database files (if local testing)
+*.db
+*.sqlite
+
+# Screenshots (optional - uncomment if you don't want to track these)
+# *.png
+# *.jpg

@@ -1,0 +1,63 @@
+# 1. ModernPropertyCard.h 파일 생성
+cat > ModernPropertyCard.h << 'EOF'
+#ifndef MODERNPROPERTYCARD_H
+#define MODERNPROPERTYCARD_H
+
+#include <QtWidgets>
+#include <QWidget>
+#include <QLabel>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QProgressBar>
+#include <QPushButton>
+#include <QFrame>
+#include <QMainWindow>
+
+struct Property {
+    QString imageUrl;
+    QString price;
+    QString address;
+    QString details;
+    int trustScore;
+    int beds;
+    int baths;
+    QString sqft;
+};
+
+class ModernPropertyCard : public QWidget {
+    Q_OBJECT
+
+private:
+    QLabel *m_imageLabel;
+    QLabel *m_priceLabel;
+    QLabel *m_addressLabel;
+    QLabel *m_detailsLabel;
+    QProgressBar *m_trustScoreBar;
+    QLabel *m_trustScoreLabel;
+    QPushButton *m_favoriteBtn;
+    QPushButton *m_tourBtn;
+
+public:
+    explicit ModernPropertyCard(const Property& property, QWidget *parent = nullptr);
+
+private slots:
+    void onFavoriteClicked();
+    void onTourClicked();
+
+private:
+    void setupModernLayout(const Property& property);
+    QString getRedfindInspiredStyle();
+};
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
+public:
+    MainWindow(QWidget *parent = nullptr);
+
+private:
+    void setupUI();
+};
+
+#endif // MODERNPROPERTYCARD_H
+EOF
